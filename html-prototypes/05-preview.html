@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>视频对比预览 - 视频口型同步平台</title>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #fff5ea;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: white;
+            padding: 16px 24px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .back-btn {
+            color: #000;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        .back-btn:hover {
+            color: #4a5568;
+        }
+
+        .page-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #000;
+        }
+
+
+        .download-btn {
+            background: #000;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .download-btn:hover {
+            background: #1a1a1a;
+        }
+
+        .main-content {
+            padding: 24px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .video-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2px;
+            background: #f1f5f9;
+        }
+
+        .video-section {
+            background: white;
+            padding: 24px;
+            position: relative;
+        }
+
+        .video-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #000;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        .video-player {
+            width: 100%;
+            max-width: 100%;
+            aspect-ratio: 16/9;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .secondary-controls-section {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            margin-bottom: 24px;
+        }
+
+        .secondary-controls {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            border: none;
+            transition: all 0.2s;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #000;
+            border: 2px solid #e2e8f0;
+        }
+
+        .btn-secondary:hover {
+            border-color: #000;
+        }
+
+        .comparison-info {
+            background: #faf5f5;
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 16px;
+        }
+
+        .comparison-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            text-align: center;
+        }
+
+        .stat-item {
+            color: #4a5568;
+            font-size: 14px;
+        }
+
+        .stat-value {
+            font-size: 18px;
+            font-weight: 600;
+            color: #000;
+            margin-top: 4px;
+        }
+
+        @media (max-width: 768px) {
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 16px;
+                align-items: stretch;
+            }
+
+            .main-content {
+                padding: 16px;
+            }
+
+
+            .secondary-controls {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .video-controls {
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+
+            .control-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <a href="04-project-detail.html" class="back-btn">← 返回</a>
+            <h1 class="page-title">视频对比预览</h1>
+        </div>
+        <div style="display: flex; align-items: center; gap: 16px;">
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="video-container">
+            <div class="video-grid">
+                <div class="video-section">
+                    <h2 class="video-title">原始视频</h2>
+                    <video 
+                        id="original-video"
+                        class="video-player"
+                        controls
+                        poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='225' viewBox='0 0 400 225'%3E%3Crect width='400' height='225' fill='%23333'/%3E%3Cg transform='translate(200,112.5)'%3E%3Cpath d='M8 20v-8l5.5 4-5.5 4z' fill='white' stroke='white' stroke-width='2' transform='scale(3) translate(-8,-8)'/%3E%3C/g%3E%3C/svg%3E">
+                        <source src="#" type="video/mp4">
+                        您的浏览器不支持视频播放。
+                    </video>
+                </div>
+
+                <div class="video-section">
+                    <h2 class="video-title">处理后视频</h2>
+                    <video 
+                        id="processed-video"
+                        class="video-player"
+                        controls
+                        poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='225' viewBox='0 0 400 225'%3E%3Crect width='400' height='225' fill='%23333'/%3E%3Cg transform='translate(200,112.5)'%3E%3Cpath d='M8 20v-8l5.5 4-5.5 4z' fill='white' stroke='white' stroke-width='2' transform='scale(3) translate(-8,-8)'/%3E%3C/g%3E%3C/svg%3E">
+                        <source src="#" type="video/mp4">
+                        您的浏览器不支持视频播放。
+                    </video>
+                </div>
+            </div>
+        </div>
+
+        <div class="secondary-controls-section">
+            <div class="comparison-info">
+                <div class="comparison-stats">
+                    <div class="stat-item">
+                        <div>原始视频时长</div>
+                        <div class="stat-value">02:15</div>
+                    </div>
+                    <div class="stat-item">
+                        <div>处理后视频时长</div>
+                        <div class="stat-value">02:15</div>
+                    </div>
+                    <div class="stat-item">
+                        <div>处理时间</div>
+                        <div class="stat-value">3.5小时</div>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 16px;">
+                    <a href="#" class="download-btn">下载处理后视频</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // 下载按钮
+        document.querySelector('.download-btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('开始下载处理后的视频文件...');
+        });
+
+        // 为演示添加示例视频源（实际项目中会替换为真实视频地址）
+        // document.getElementById('original-video').src = 'path/to/original-video.mp4';
+        // document.getElementById('processed-video').src = 'path/to/processed-video.mp4';
+
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>

@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML原型导航 - 视频口型同步平台</title>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #fff5ea;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .title {
+            font-size: 32px;
+            font-weight: bold;
+            color: #000;
+            margin-bottom: 16px;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #4a5568;
+            margin-bottom: 8px;
+        }
+
+        .description {
+            color: #4a5568;
+            font-size: 14px;
+        }
+
+        .pages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .page-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .page-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .page-preview {
+            height: 200px;
+            background: #f8fafc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-preview::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #ffeaea 0%, #f8fafc 100%);
+            opacity: 0.8;
+        }
+
+        .page-icon {
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-content {
+            padding: 24px;
+        }
+
+        .page-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #000;
+            margin-bottom: 8px;
+        }
+
+        .page-desc {
+            color: #4a5568;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+
+        .page-features {
+            list-style: none;
+            margin-bottom: 16px;
+        }
+
+        .page-features li {
+            color: #059669;
+            font-size: 12px;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .page-features li::before {
+            content: '✓';
+            font-weight: bold;
+        }
+
+        .page-status {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 500;
+            background: #dcfce7;
+            color: #059669;
+        }
+
+        .tech-info {
+            background: white;
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            margin-bottom: 32px;
+        }
+
+        .tech-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #000;
+            margin-bottom: 16px;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+        }
+
+        .tech-section {
+            background: #faf5f5;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .tech-section h4 {
+            color: #000;
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+
+        .tech-list {
+            list-style: none;
+        }
+
+        .tech-list li {
+            color: #4a5568;
+            font-size: 14px;
+            margin-bottom: 6px;
+            padding-left: 16px;
+            position: relative;
+        }
+
+        .tech-list li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: #000;
+            font-weight: bold;
+        }
+
+        .usage-note {
+            background: #fef3c7;
+            border: 1px solid #f59e0b;
+            border-radius: 8px;
+            padding: 16px;
+            color: #92400e;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .usage-note strong {
+            color: #000;
+        }
+
+        @media (max-width: 768px) {
+            .title {
+                font-size: 24px;
+            }
+            
+            .subtitle {
+                font-size: 16px;
+            }
+
+            .pages-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tech-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="title">视频口型同步平台</h1>
+            <p class="subtitle">HTML原型展示</p>
+            <p class="description">基于 firelotus.ai 配色方案的UI设计原型</p>
+        </div>
+
+        <div class="pages-grid">
+            <a href="01-login.html" class="page-card">
+                <div class="page-preview">
+                    <div class="page-icon"><i data-lucide="lock"></i></div>
+                </div>
+                <div class="page-content">
+                    <h3 class="page-title">登录页面</h3>
+                    <p class="page-desc">简洁的居中卡片式登录界面，支持邮箱密码登录和注册</p>
+                    <ul class="page-features">
+                        <li>响应式卡片设计</li>
+                        <li>表单验证交互</li>
+                        <li>统一品牌风格</li>
+                    </ul>
+                    <span class="page-status">已完成</span>
+                </div>
+            </a>
+
+            <a href="02-dashboard.html" class="page-card">
+                <div class="page-preview">
+                    <div class="page-icon"><i data-lucide="bar-chart-3"></i></div>
+                </div>
+                <div class="page-content">
+                    <h3 class="page-title">项目列表页</h3>
+                    <p class="page-desc">Dashboard风格的项目管理界面，支持搜索筛选和状态监控</p>
+                    <ul class="page-features">
+                        <li>实时进度显示</li>
+                        <li>搜索和筛选</li>
+                        <li>状态色彩编码</li>
+                    </ul>
+                    <span class="page-status">已完成</span>
+                </div>
+            </a>
+
+            <a href="03-create-project.html" class="page-card">
+                <div class="page-preview">
+                    <div class="page-icon"><i data-lucide="plus"></i></div>
+                </div>
+                <div class="page-content">
+                    <h3 class="page-title">创建项目页</h3>
+                    <p class="page-desc">左右分区布局，支持拖拽上传和文件预览功能</p>
+                    <ul class="page-features">
+                        <li>拖拽文件上传</li>
+                        <li>音视频预览</li>
+                        <li>实时表单验证</li>
+                    </ul>
+                    <span class="page-status">已完成</span>
+                </div>
+            </a>
+
+            <a href="04-project-detail.html" class="page-card">
+                <div class="page-preview">
+                    <div class="page-icon"><i data-lucide="clipboard"></i></div>
+                </div>
+                <div class="page-content">
+                    <h3 class="page-title">项目详情页</h3>
+                    <p class="page-desc">实时显示处理进度，包含圆形进度条和时间线状态</p>
+                    <ul class="page-features">
+                        <li>圆形进度指示器</li>
+                        <li>处理时间线</li>
+                        <li>动态状态更新</li>
+                    </ul>
+                    <span class="page-status">已完成</span>
+                </div>
+            </a>
+
+            <a href="05-preview.html" class="page-card">
+                <div class="page-preview">
+                    <div class="page-icon"><i data-lucide="clapperboard"></i></div>
+                </div>
+                <div class="page-content">
+                    <h3 class="page-title">预览对比页</h3>
+                    <p class="page-desc">左右对比视频播放器，支持同步播放和独立控制</p>
+                    <ul class="page-features">
+                        <li>同步视频播放</li>
+                        <li>统一进度控制</li>
+                        <li>对比统计数据</li>
+                    </ul>
+                    <span class="page-status">已完成</span>
+                </div>
+            </a>
+        </div>
+
+        <div class="tech-info">
+            <h2 class="tech-title">技术方案</h2>
+            <div class="tech-grid">
+                <div class="tech-section">
+                    <h4>前端技术栈</h4>
+                    <ul class="tech-list">
+                        <li>React 18 + TypeScript</li>
+                        <li>shadcn/ui + Tailwind CSS</li>
+                        <li>Zustand + React Query</li>
+                        <li>react-player + Framer Motion</li>
+                    </ul>
+                </div>
+
+                <div class="tech-section">
+                    <h4>设计系统</h4>
+                    <ul class="tech-list">
+                        <li>主色调：黑色 (#000000)</li>
+                        <li>背景：温暖淡粉 (#ffeaea)</li>
+                        <li>卡片：纯白 (#ffffff)</li>
+                        <li>状态色：绿/橙/红/蓝</li>
+                    </ul>
+                </div>
+
+                <div class="tech-section">
+                    <h4>核心特性</h4>
+                    <ul class="tech-list">
+                        <li>文件拖拽上传</li>
+                        <li>音视频预览</li>
+                        <li>实时进度跟踪</li>
+                        <li>响应式设计</li>
+                    </ul>
+                </div>
+
+                <div class="tech-section">
+                    <h4>交互体验</h4>
+                    <ul class="tech-list">
+                        <li>流畅的页面过渡</li>
+                        <li>友好的错误提示</li>
+                        <li>一致的视觉语言</li>
+                        <li>无障碍设计</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="usage-note">
+            <strong>使用说明：</strong>
+            这些HTML原型展示了完整的用户流程和视觉设计。每个页面都包含了交互效果和模拟数据，可以点击按钮和链接体验完整的操作流程。建议按顺序浏览：登录 → 项目列表 → 创建项目 → 项目详情 → 预览对比。
+        </div>
+    </div>
+
+    <script>
+        // 添加一些交互效果
+        document.querySelectorAll('.page-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                const icon = this.querySelector('.page-icon');
+                icon.style.transform = 'scale(1.1) rotate(5deg)';
+                icon.style.transition = 'transform 0.3s ease';
+            });
+
+            card.addEventListener('mouseleave', function() {
+                const icon = this.querySelector('.page-icon');
+                icon.style.transform = 'scale(1) rotate(0deg)';
+            });
+        });
+
+        // 页面加载动画
+        window.addEventListener('load', function() {
+            const cards = document.querySelectorAll('.page-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
