@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>配色方案对比 - 视频口型同步平台</title>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #f5f5f5;
+            padding: 40px 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .title {
+            font-size: 32px;
+            font-weight: bold;
+            color: #000;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: #666;
+        }
+
+        .schemes-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            gap: 32px;
+        }
+
+        /* 每个配色方案卡片 */
+        .scheme-card {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .scheme-header {
+            margin-bottom: 24px;
+            padding-bottom: 24px;
+            border-bottom: 2px solid #e5e5e5;
+        }
+
+        .scheme-name {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .scheme-desc {
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* 配色示例容器 */
+        .color-preview {
+            padding: 24px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+        }
+
+        /* 颜色样本 */
+        .color-swatches {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .swatch {
+            padding: 16px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .swatch-label {
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .swatch-value {
+            font-size: 11px;
+            font-family: monospace;
+            opacity: 0.8;
+        }
+
+        /* UI 组件示例 */
+        .ui-samples {
+            display: grid;
+            gap: 16px;
+        }
+
+        .sample-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .sample-card {
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .card-text {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* 方案1: Wispr Flow 原版 */
+        .scheme-1 .color-preview {
+            background: #FFFFEB;
+        }
+
+        .scheme-1 .swatch-bg {
+            background: #FFFFEB;
+            color: #1A1A1A;
+            border: 1px solid #e5e5e5;
+        }
+
+        .scheme-1 .swatch-primary {
+            background: #1A1A1A;
+            color: #FFFFEB;
+        }
+
+        .scheme-1 .swatch-accent {
+            background: #4d65ff;
+            color: white;
+        }
+
+        .scheme-1 .swatch-secondary {
+            background: #8d8d83;
+            color: white;
+        }
+
+        .scheme-1 .btn-primary {
+            background: #1A1A1A;
+            color: #FFFFEB;
+        }
+
+        .scheme-1 .btn-accent {
+            background: #4d65ff;
+            color: white;
+        }
+
+        .scheme-1 .sample-card {
+            background: white;
+            color: #1A1A1A;
+        }
+
+        /* 方案2: Wispr 背景 + 温暖主色 */
+        .scheme-2 .color-preview {
+            background: #FFFFEB;
+        }
+
+        .scheme-2 .swatch-bg {
+            background: #FFFFEB;
+            color: #6B4423;
+            border: 1px solid #e5e5e5;
+        }
+
+        .scheme-2 .swatch-primary {
+            background: #6B4423;
+            color: #FFFFEB;
+        }
+
+        .scheme-2 .swatch-accent {
+            background: #CD853F;
+            color: white;
+        }
+
+        .scheme-2 .swatch-secondary {
+            background: #8B6914;
+            color: white;
+        }
+
+        .scheme-2 .btn-primary {
+            background: #6B4423;
+            color: #FFFFEB;
+        }
+
+        .scheme-2 .btn-accent {
+            background: #CD853F;
+            color: white;
+        }
+
+        .scheme-2 .sample-card {
+            background: white;
+            color: #6B4423;
+        }
+
+        /* 方案3: Wispr 背景 + 焦糖色系 */
+        .scheme-3 .color-preview {
+            background: #FFFFEB;
+        }
+
+        .scheme-3 .swatch-bg {
+            background: #FFFFEB;
+            color: #8B4513;
+            border: 1px solid #e5e5e5;
+        }
+
+        .scheme-3 .swatch-primary {
+            background: #8B4513;
+            color: #FFFFEB;
+        }
+
+        .scheme-3 .swatch-accent {
+            background: #D2691E;
+            color: white;
+        }
+
+        .scheme-3 .swatch-secondary {
+            background: #A0522D;
+            color: white;
+        }
+
+        .scheme-3 .btn-primary {
+            background: #8B4513;
+            color: #FFFFEB;
+        }
+
+        .scheme-3 .btn-accent {
+            background: #D2691E;
+            color: white;
+        }
+
+        .scheme-3 .sample-card {
+            background: white;
+            color: #8B4513;
+        }
+
+        /* 方案4: 混合色调 */
+        .scheme-4 .color-preview {
+            background: #FFFFEB;
+        }
+
+        .scheme-4 .swatch-bg {
+            background: #FFFFEB;
+            color: #2C4A3E;
+            border: 1px solid #e5e5e5;
+        }
+
+        .scheme-4 .swatch-primary {
+            background: #2C4A3E;
+            color: #FFFFEB;
+        }
+
+        .scheme-4 .swatch-accent {
+            background: #B8860B;
+            color: white;
+        }
+
+        .scheme-4 .swatch-secondary {
+            background: #556B2F;
+            color: white;
+        }
+
+        .scheme-4 .btn-primary {
+            background: #2C4A3E;
+            color: #FFFFEB;
+        }
+
+        .scheme-4 .btn-accent {
+            background: #B8860B;
+            color: white;
+        }
+
+        .scheme-4 .sample-card {
+            background: white;
+            color: #2C4A3E;
+        }
+
+        @media (max-width: 768px) {
+            .color-swatches {
+                grid-template-columns: 1fr;
+            }
+
+            .sample-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1 class="title">配色方案对比</h1>
+        <p class="subtitle">为视频口型同步平台选择最合适的配色方案</p>
+    </div>
+
+    <div class="schemes-container">
+        <!-- 方案1: Wispr Flow 原版 -->
+        <div class="scheme-card scheme-1">
+            <div class="scheme-header">
+                <h2 class="scheme-name">方案1: 专业科技（Wispr Flow 原版）</h2>
+                <p class="scheme-desc">采用冷色调蓝色强调，专业、现代、科技感强，适合 B2B 专业工具</p>
+            </div>
+
+            <div class="color-preview">
+                <div class="color-swatches">
+                    <div class="swatch swatch-bg">
+                        <div class="swatch-label">背景色</div>
+                        <div class="swatch-value">#FFFFEB</div>
+                    </div>
+                    <div class="swatch swatch-primary">
+                        <div class="swatch-label">主色调</div>
+                        <div class="swatch-value">#1A1A1A</div>
+                    </div>
+                    <div class="swatch swatch-accent">
+                        <div class="swatch-label">强调色</div>
+                        <div class="swatch-value">#4d65ff</div>
+                    </div>
+                    <div class="swatch swatch-secondary">
+                        <div class="swatch-label">次要色</div>
+                        <div class="swatch-value">#8d8d83</div>
+                    </div>
+                </div>
+
+                <div class="ui-samples">
+                    <div class="sample-buttons">
+                        <button class="btn btn-primary">主要操作</button>
+                        <button class="btn btn-accent">强调操作</button>
+                    </div>
+
+                    <div class="sample-card">
+                        <h3 class="card-title">项目卡片示例</h3>
+                        <p class="card-text">这是一个使用此配色方案的卡片示例。专业、现代的视觉风格，适合专业视频制作工具。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 方案2: Wispr 背景 + 温暖主色 -->
+        <div class="scheme-card scheme-2">
+            <div class="scheme-header">
+                <h2 class="scheme-name">方案2: 温暖创意（陶土色系）</h2>
+                <p class="scheme-desc">使用 Wispr 背景 + 深陶土色主色 + 秘鲁金强调色，自然温暖，适合创意工作者</p>
+            </div>
+
+            <div class="color-preview">
+                <div class="color-swatches">
+                    <div class="swatch swatch-bg">
+                        <div class="swatch-label">背景色</div>
+                        <div class="swatch-value">#FFFFEB</div>
+                    </div>
+                    <div class="swatch swatch-primary">
+                        <div class="swatch-label">主色调</div>
+                        <div class="swatch-value">#6B4423</div>
+                    </div>
+                    <div class="swatch swatch-accent">
+                        <div class="swatch-label">强调色</div>
+                        <div class="swatch-value">#CD853F</div>
+                    </div>
+                    <div class="swatch swatch-secondary">
+                        <div class="swatch-label">次要色</div>
+                        <div class="swatch-value">#8B6914</div>
+                    </div>
+                </div>
+
+                <div class="ui-samples">
+                    <div class="sample-buttons">
+                        <button class="btn btn-primary">主要操作</button>
+                        <button class="btn btn-accent">强调操作</button>
+                    </div>
+
+                    <div class="sample-card">
+                        <h3 class="card-title">项目卡片示例</h3>
+                        <p class="card-text">这是一个使用此配色方案的卡片示例。温暖、友好的视觉风格，像手工陶艺般自然。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 方案3: Wispr 背景 + 焦糖色系 -->
+        <div class="scheme-card scheme-3">
+            <div class="scheme-header">
+                <h2 class="scheme-name">方案3: 成熟稳重（焦糖色系）</h2>
+                <p class="scheme-desc">使用 Wispr 背景 + 鞍皮棕主色 + 巧克力色强调色，成熟稳重，像高端咖啡馆</p>
+            </div>
+
+            <div class="color-preview">
+                <div class="color-swatches">
+                    <div class="swatch swatch-bg">
+                        <div class="swatch-label">背景色</div>
+                        <div class="swatch-value">#FFFFEB</div>
+                    </div>
+                    <div class="swatch swatch-primary">
+                        <div class="swatch-label">主色调</div>
+                        <div class="swatch-value">#8B4513</div>
+                    </div>
+                    <div class="swatch swatch-accent">
+                        <div class="swatch-label">强调色</div>
+                        <div class="swatch-value">#D2691E</div>
+                    </div>
+                    <div class="swatch swatch-secondary">
+                        <div class="swatch-label">次要色</div>
+                        <div class="swatch-value">#A0522D</div>
+                    </div>
+                </div>
+
+                <div class="ui-samples">
+                    <div class="sample-buttons">
+                        <button class="btn btn-primary">主要操作</button>
+                        <button class="btn btn-accent">强调操作</button>
+                    </div>
+
+                    <div class="sample-card">
+                        <h3 class="card-title">项目卡片示例</h3>
+                        <p class="card-text">这是一个使用此配色方案的卡片示例。成熟、稳重的视觉风格，适合专业创意平台。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 方案4: 混合色调 -->
+        <div class="scheme-card scheme-4">
+            <div class="scheme-header">
+                <h2 class="scheme-name">方案4: 自然平衡（混合色调）</h2>
+                <p class="scheme-desc">使用 Wispr 背景 + 深青绿主色 + 暗金强调色，平衡冷暖，自然优雅</p>
+            </div>
+
+            <div class="color-preview">
+                <div class="color-swatches">
+                    <div class="swatch swatch-bg">
+                        <div class="swatch-label">背景色</div>
+                        <div class="swatch-value">#FFFFEB</div>
+                    </div>
+                    <div class="swatch swatch-primary">
+                        <div class="swatch-label">主色调</div>
+                        <div class="swatch-value">#2C4A3E</div>
+                    </div>
+                    <div class="swatch swatch-accent">
+                        <div class="swatch-label">强调色</div>
+                        <div class="swatch-value">#B8860B</div>
+                    </div>
+                    <div class="swatch swatch-secondary">
+                        <div class="swatch-label">次要色</div>
+                        <div class="swatch-value">#556B2F</div>
+                    </div>
+                </div>
+
+                <div class="ui-samples">
+                    <div class="sample-buttons">
+                        <button class="btn btn-primary">主要操作</button>
+                        <button class="btn btn-accent">强调操作</button>
+                    </div>
+
+                    <div class="sample-card">
+                        <h3 class="card-title">项目卡片示例</h3>
+                        <p class="card-text">这是一个使用此配色方案的卡片示例。平衡冷暖色调，自然优雅，适合创意内容平台。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
